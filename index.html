@@ -35,6 +35,11 @@ h1{font-size:24px;margin:0 0 6px;font-weight:600;letter-spacing:.2px}
 .sub{color:var(--fg2);margin:0 0 12px;font-size:14px}
 .meta{font-size:13px;color:var(--fg3);display:flex;flex-wrap:wrap;gap:6px 18px}
 .meta a{text-decoration:none}
+.series{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;font-size:13px}
+.series .lab{font-size:11px;color:var(--fg3);border:1px solid var(--border);border-radius:5px;padding:1px 6px}
+.series a{text-decoration:none;border:1px solid var(--border);border-radius:6px;padding:3px 9px;color:var(--fg2);background:var(--bg)}
+.series a:hover{border-color:var(--accent-border);color:var(--accent)}
+.series .cur{border:1px solid var(--accent-border);border-radius:6px;padding:3px 9px;color:var(--accent);background:var(--accent-soft);font-weight:600}
 
 .layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:30px;max-width:1180px;margin:0 auto;padding:24px 20px 70px}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.toc{position:static !important;border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card)}}
@@ -124,6 +129,11 @@ footer{border-top:1px solid var(--border);padding:20px;color:var(--fg3);font-siz
 
 <header class="top">
   <div class="inner">
+    <div class="series">
+      <span class="lab">系列教程</span>
+      <span class="cur">第一节 · Harness 基础实现</span>
+      <a href="part2.html">第二节 · 接入真实 LLM →</a>
+    </div>
     <h1>AI Agent（一）：Harness 基础实现 · 交互学习版</h1>
     <p class="sub">不用 LangChain / LangGraph，用原生 Python 从零写一个最小可运行的 Agent 执行框架：注册工具、调用工具、保存状态、循环推进任务。</p>
     <div class="meta">
@@ -512,7 +522,8 @@ footer{border-top:1px solid var(--border);padding:20px;color:var(--fg3);font-siz
 </div>
 
 <footer>
-  交互学习版 · 内容依据《AI Agent（一）：Harness 基础实现》（青云杰 / BioPaper Lab，2026-12-07）整理，代码缩进已规范化，交互演示为补充内容。
+  交互学习版 · 内容依据《AI Agent（一）：Harness 基础实现》（青云杰 / BioPaper Lab，2026-12-07）整理，代码缩进已规范化，交互演示为补充内容 ·
+  <a href="part2.html">下一节：接入真实 LLM →</a>
 </footer>
 
 <script>

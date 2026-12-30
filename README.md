@@ -1,40 +1,58 @@
-# AI Agent（一）：Harness 基础实现 · 交互学习版
+# AI Agent 系列 · 交互学习版
 
-一个可交互的 HTML 教程页：用原生 Python 从零实现最小可运行的 Agent Harness（工具注册 → 工具调用 → 状态管理 → 执行循环），配 5 个可点击的演示组件和 5 道自测题。
+用原生 Python 从零实现 Agent 的两节交互式教程（HTML 单文件，离线可开，无外部依赖），配套原文示例代码。
 
-**在线阅读：** <https://wangweifeng0808.github.io/agent-harness-tutorial/>
+| 节 | 教程页 | 示例代码 | 原文 |
+|---|---|---|---|
+| 一 · Harness 基础实现 | <https://wangweifeng0808.github.io/agent-harness-tutorial/> | `ai-agent-harness/` | [青云杰 / BioPaper Lab，2026-12-07](https://mp.weixin.qq.com/s/R_BapRaXR3DivpmSxbbPSg) |
+| 二 · 接入真实 LLM | <https://wangweifeng0808.github.io/agent-harness-tutorial/part2.html> | `ai-agent-harness-v2/` | [青云杰 / BioPaper Lab，2026-12-09](https://mp.weixin.qq.com/s/dS3VdBquS4cXBhymBxFnew) |
 
-## 出处
-
-- 原文：《AI Agent（一）：Harness 基础实现》，青云杰 / BioPaper Lab，2026-12-07
-- 原文链接：<https://mp.weixin.qq.com/s/R_BapRaXR3DivpmSxbbPSg>
-- 本仓库是学习用的交互改写版：代码与结构依据原文（缩进已规范化），交互演示、批注与自测题为补充内容，版权归原作者所有。
+本仓库是学习用的交互改写版：代码与结构依据原文（缩进与个别空格已修正），交互演示、批注与自测题为补充内容，版权归原作者所有。
 
 ## 目录
 
 ```
 .
-├── index.html            # 教程页（GitHub Pages 入口，单文件、离线可开、无外部依赖）
+├── index.html                # 第一节教程页（Pages 入口）
+├── part2.html                # 第二节教程页
 ├── README.md
-└── ai-agent-harness/     # 原文示例代码
-    ├── main.py           # 程序入口，接收用户任务
-    ├── harness.py        # Harness 核心运行框架（Registry / Executor / Loop）
-    ├── state.py          # Agent 运行状态
-    └── tools/            # 可供 Agent 使用的工具
-        ├── calculator.py
-        └── search.py
+├── ai-agent-harness/         # 第一节示例代码
+│   ├── main.py               # 程序入口，接收用户任务
+│   ├── harness.py            # Harness 核心运行框架（Registry / Executor / Loop）
+│   ├── state.py              # Agent 运行状态
+│   └── tools/                # 可供 Agent 使用的工具
+│       ├── calculator.py
+│       └── search.py
+└── ai-agent-harness-v2/      # 第二节示例代码（接入真实 LLM）
+    ├── main.py
+    ├── harness.py            # for step in range(max_steps) + function_call_output 回灌
+    ├── state.py              # dataclass 状态
+    ├── config.py             # 读取 .env
+    ├── requirements.txt
+    ├── .env.example          # 复制成 .env 再填值（.env 不提交）
+    ├── llm/openai_agent.py   # think()：Responses API + Function Calling
+    └── tools/                # Registry（含 JSON Schema）+ Executor + 工具
 ```
 
-## 本地运行示例代码
+## 本地运行
+
+第一节（无需 API Key）：
 
 ```bash
 cd ai-agent-harness
 python main.py
 ```
 
-预期输出（两步完成）：第 1 轮 Agent 决定调用计算器得到 300，第 2 轮 Agent 读到工具结果生成最终回答，Harness 把状态改为 `completed`。
+第二节（需要 OpenAI API Key）：
 
-## 教程页里有什么
+```bash
+cd ai-agent-harness-v2
+pip install -r requirements.txt
+cp .env.example .env      # 填入真实 OPENAI_API_KEY
+python main.py
+```
+
+## 第一节教程页里有什么
 
 | 章节 | 交互 |
 |---|---|
@@ -47,7 +65,19 @@ python main.py
 | 总结 | 生产级待补清单（参数校验、权限、超时、异常恢复、日志） |
 | 自测 | 5 题即时判分 + 解析 |
 
-## 接真 LLM 前要改的两处简化
+## 第二节教程页里有什么
 
-1. `state.add_message("tool", result)` 传的 `content` 是 dict，主流接口要求字符串（OpenAI 兼容接口还需 `tool_call_id`）。
-2. 原文没有把 assistant 的工具请求写进 `messages`，真实对话里模型需要看到自己上一步要了什么。
+| 章节 | 交互 |
+|---|---|
+| 目标与流程 | 升级后的执行流程图 |
+| 依赖与配置 | 模拟 `git status`：看 `.gitignore` 有没有挡住 `.env` |
+| 工具注册升级 | 注册工具 → 实时生成 `list_tools()` schema + strict 严格模式自检 |
+| OpenAIAgent.think() | 三个测试任务的决策流 stepper（messages 逐步增长、工具结果回灌） |
+| Harness 升级 | 单步执行 `run()`；任务与 `max_steps` 可切换，看 `completed` 与 `stopped` 两种结局 |
+| 自测 | 6 题即时判分 + 解析 |
+
+## 两节之间的关键差异
+
+- 第一节 `add_message("tool", result)` 传的 `content` 是 dict、且没把 assistant 的工具请求写进 `messages`；第二节改为 `state.messages.extend(response.output)` + `function_call_output` 回灌，这两处都补上了。
+- 第一节工具不存在时 `raise ValueError`；第二节改为返回 `{"success": False, "error": ...}`。
+- 第一节 `while status == "running"` + 手动 `step += 1`；第二节 `for step in range(max_steps)`，超限后 `status = "stopped"`。
