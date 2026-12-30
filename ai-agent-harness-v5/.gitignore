@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+
+# 运行时产生的记忆数据，不入库
+data/*.db
+data/*.index
