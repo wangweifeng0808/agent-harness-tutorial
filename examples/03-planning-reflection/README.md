@@ -1,6 +1,6 @@
-# ai-agent-harness-v3：Planning + Reflection
+# 03-planning-reflection：Planning + Reflection
 
-第三节的示例代码，对应教程页 <https://wangweifeng0808.github.io/agent-harness-tutorial/part3.html>。
+第三节的示例代码，对应交互教程 <https://wangweifeng0808.github.io/agent-harness-tutorial/#part3>。
 
 ## 运行
 

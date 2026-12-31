@@ -1,6 +1,6 @@
-# ai-agent-harness-v5：MCP 工具生态
+# 05-mcp-tools：MCP 工具生态
 
-第五节的示例代码，对应教程页 <https://wangweifeng0808.github.io/agent-harness-tutorial/part5.html>。
+第五节的示例代码，对应交互教程 <https://wangweifeng0808.github.io/agent-harness-tutorial/#part5>。
 
 ## 运行
 

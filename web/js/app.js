@@ -15,7 +15,7 @@
       subtitle: '不用 LangChain / LangGraph，用原生 Python 从零写一个最小可运行的 Agent 执行框架：注册工具、调用工具、保存状态、循环推进任务。',
       date: '2026-12-07',
       articleUrl: REF_ARTICLE_URL,
-      codeDir: 'ai-agent-harness/',
+      codeDir: 'examples/01-harness-basics/',
       quizTotal: 5,
       painFromPrev: '起点定位：很多人把 Agent 等同于「调一次大模型」，但真正让 Agent 动起来的是外层的执行框架（Harness）。本节先用 mock_agent 代替真实 LLM，把 Tool Registry、Tool Executor、State Manager 和 Execution Loop 四块骨架搭通。',
       diff: {
@@ -42,7 +42,7 @@
       subtitle: '把第一节的 mock_agent 换成真正的大模型：让 LLM 自己决定何时调工具、调哪个工具、传什么参数，Harness 继续负责执行与记账。',
       date: '2026-12-09',
       articleUrl: REF_ARTICLE_URL,
-      codeDir: 'ai-agent-harness-v2/',
+      codeDir: 'examples/02-llm-integration/',
       quizTotal: 6,
       painFromPrev: '承接第一节：v1 的 mock_agent 只能按固定脚本走，换个问法就罢工。要让模型真正做决策，必须解决两个问题——怎么用 JSON Schema 让工具「会说话」，以及怎么把工具执行结果（function_call_output）正确回灌给模型。',
       diff: {
@@ -69,7 +69,7 @@
       subtitle: '从「走一步看一步」升级为「先规划、再按依赖执行、边跑边反思纠错」：拆出 Planner / Executor / Reflector 三大组件，形成完整闭环。',
       date: '2026-12-21',
       articleUrl: REF_ARTICLE_URL,
-      codeDir: 'ai-agent-harness-v3/',
+      codeDir: 'examples/03-planning-reflection/',
       quizTotal: 6,
       painFromPrev: '承接第二节：v2 的 Agent 每次只决定下一步调什么工具，遇到「先搜资料、再对比、再计算、最后汇总」这类带依赖的多步任务容易乱序或陷入死循环。本节把思考拆成「规划 → 执行 → 观察 → 反思」四段闭环。',
       diff: {
@@ -96,7 +96,7 @@
       subtitle: '用 SQLite + FAISS 搭建跨会话长期记忆与本地文档 RAG 检索：任务开始前自动回忆，任务成功后自动沉淀，不再每次重头自我介绍。',
       date: '2026-12-23',
       articleUrl: REF_ARTICLE_URL,
-      codeDir: 'ai-agent-harness-v4/',
+      codeDir: 'examples/04-memory-rag/',
       quizTotal: 6,
       painFromPrev: '承接第三节：v3 已经具备规划与纠错能力，但生命周期止步于单次运行——关闭程序后一切清零。本节在不推翻规划闭环的前提下，只在 Harness 首尾两端接入「读记忆 / 检知识」与「写回记忆」。',
       diff: {
@@ -123,7 +123,7 @@
       subtitle: '用开放协议连接任意外部工具与数据源：手写 MCP Server、打通异步 Client 与同步 Harness 的桥接，做到「接入外部生态，Harness 一行代码不改」。',
       date: '2026-12-28',
       articleUrl: REF_ARTICLE_URL,
-      codeDir: 'ai-agent-harness-v5/',
+      codeDir: 'examples/05-mcp-tools/',
       quizTotal: 6,
       painFromPrev: '承接第四节：v4 的工具全部硬编码在 tools/ 里，无法复用社区现成工具。本节引入 MCP 协议，重点攻克工程落地的两道坎：同步 Harness 如何驱动异步 MCP Client（session.py），以及 MCP Schema 如何无损转成 OpenAI strict Schema（bridge.py）。',
       diff: {
@@ -150,7 +150,7 @@
       subtitle: '从单线程全能助手进化为专业分工团队：统一 BaseAgent 契约、Supervisor 编排、asyncio 并行调度、消息总线、共享状态与声明式 DAG 工作流。',
       date: '2026-12-29',
       articleUrl: REF_ARTICLE_URL,
-      codeDir: 'ai-agent-harness-v6/',
+      codeDir: 'examples/06-multi-agent/',
       quizTotal: 6,
       painFromPrev: '承接第五节：v5 已经是一个功能完备的单体 Agent，但所有步骤仍只能串行执行、提示词和职责耦合在一个上下文里。最后一节拆出 Research / Data / Analysis / Writing 四个专业 Agent，并用编排层把它们组织成可并行、可容错的协作系统。',
       diff: {
@@ -482,7 +482,7 @@
       '</section>' +
 
       '<div class="site-footer">' +
-        '参考文章来源：<a href="' + REF_ARTICLE_URL + '" target="_blank" rel="noopener">' + REF_ARTICLE_URL + ' ↗</a> · 本项目仅供学习使用 · 配套源码位于仓库 <code class="inline">ai-agent-harness/</code> 至 <code class="inline">ai-agent-harness-v6/</code>' +
+        '参考文章来源：<a href="' + REF_ARTICLE_URL + '" target="_blank" rel="noopener">' + REF_ARTICLE_URL + ' ↗</a> · 本项目仅供学习使用 · 配套源码位于 <code class="inline">examples/01-harness-basics/</code> 至 <code class="inline">examples/06-multi-agent/</code>' +
       '</div>';
 
     // Build evo tabs

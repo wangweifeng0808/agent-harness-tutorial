@@ -1,6 +1,6 @@
-# ai-agent-harness-v4：Memory + RAG 长期记忆系统
+# 04-memory-rag：Memory + RAG 长期记忆系统
 
-第四节的示例代码，对应教程页 <https://wangweifeng0808.github.io/agent-harness-tutorial/part4.html>。
+第四节的示例代码，对应交互教程 <https://wangweifeng0808.github.io/agent-harness-tutorial/#part4>。
 
 ## 运行
 

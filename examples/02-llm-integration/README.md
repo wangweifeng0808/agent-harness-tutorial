@@ -1,6 +1,6 @@
-# ai-agent-harness-v2：接入真实 LLM
+# 02-llm-integration：接入真实 LLM
 
-第二节的示例代码，对应教程页 <https://wangweifeng0808.github.io/agent-harness-tutorial/part2.html>。
+第二节的示例代码，对应交互教程 <https://wangweifeng0808.github.io/agent-harness-tutorial/#part2>。
 
 ## 运行
 

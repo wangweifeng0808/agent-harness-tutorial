@@ -1,6 +1,6 @@
-# ai-agent-harness-v6：Multi-Agent 多智能体协作
+# 06-multi-agent：Multi-Agent 多智能体协作
 
-第六节的示例代码，对应教程页 <https://wangweifeng0808.github.io/agent-harness-tutorial/part6.html>。
+第六节的示例代码，对应交互教程 <https://wangweifeng0808.github.io/agent-harness-tutorial/#part6>。
 
 ## 运行
 

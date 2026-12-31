@@ -3,17 +3,16 @@
 用原生 Python 从零实现 Agent 的六节交互式教程（单页交互学习站，离线可直开，无外部 CDN 依赖），配套原文示例代码。
 
 - **统一入口**：<https://wangweifeng0808.github.io/agent-harness-tutorial/>（内含 **v1 → v6 交互式架构演进地图**、六节零跳转切换、章首「新增 / 升级 / 沿用」演进对照卡、章末承上启下预告、跨章阅读与自测进度本地持久化、浅色/深色主题切换）
-- 旧链接 `part2.html` ~ `part6.html` 已保留为自动跳转页，无缝定位到对应章节。
 
 | 节 | 章节直达 | 示例代码 |
 |---|---|---|
 | 总览 · v1→v6 架构演进图 | <https://wangweifeng0808.github.io/agent-harness-tutorial/#overview> | — |
-| 一 · Harness 基础实现 | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part1> | `ai-agent-harness/` |
-| 二 · 接入真实 LLM | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part2> | `ai-agent-harness-v2/` |
-| 三 · Planning + Reflection | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part3> | `ai-agent-harness-v3/` |
-| 四 · Memory + RAG | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part4> | `ai-agent-harness-v4/` |
-| 五 · MCP 工具生态 | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part5> | `ai-agent-harness-v5/` |
-| 六 · Multi-Agent | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part6> | `ai-agent-harness-v6/` |
+| 一 · Harness 基础实现 | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part1> | `examples/01-harness-basics/` |
+| 二 · 接入真实 LLM | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part2> | `examples/02-llm-integration/` |
+| 三 · Planning + Reflection | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part3> | `examples/03-planning-reflection/` |
+| 四 · Memory + RAG | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part4> | `examples/04-memory-rag/` |
+| 五 · MCP 工具生态 | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part5> | `examples/05-mcp-tools/` |
+| 六 · Multi-Agent | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part6> | `examples/06-multi-agent/` |
 
 > **参考声明**：本项目内容整理自参考文章来源 <https://mp.weixin.qq.com/s/R_BapRaXR3DivpmSxbbPSg>（交互演示、批注、架构演进图与自测题为学习补充内容），本项目仅供学习交流使用，原文版权归原作者所有。
 
@@ -21,89 +20,21 @@
 
 ```
 .
-├── index.html                # 统一单页交互学习站入口（总览演进图 + 六节无缝切换）
-├── assets/
-│   ├── app.css               # 统一主题与交互组件样式
-│   └── app.js                # 单页路由、交互式 v1→v6 演进地图、承上启下与学习进度同步
-├── chapters/
-│   └── part1.js ~ part6.js   # 六节作用域隔离的交互内容与演示脚本
-├── part2.html ~ part6.html   # 旧链接兼容跳转页（自动跳至 index.html#part2~6）
-├── README.md
-├── ai-agent-harness/         # 第一节示例代码
-│   ├── main.py               # 程序入口，接收用户任务
-│   ├── harness.py            # Harness 核心运行框架（Registry / Executor / Loop）
-│   ├── state.py              # Agent 运行状态
-│   └── tools/                # 可供 Agent 使用的工具
-│       ├── calculator.py
-│       └── search.py
-├── ai-agent-harness-v2/      # 第二节示例代码（接入真实 LLM）
-│   ├── main.py
-│   ├── harness.py            # for step in range(max_steps) + function_call_output 回灌
-│   ├── state.py              # dataclass 状态
-│   ├── config.py             # 读取 .env
-│   ├── requirements.txt
-│   ├── .env.example          # 复制成 .env 再填值（.env 不提交）
-│   ├── llm/openai_agent.py   # think()：Responses API + Function Calling
-│   └── tools/                # Registry（含 JSON Schema）+ Executor + 工具
-└── ai-agent-harness-v3/      # 第三节示例代码（Planning + Reflection）
-    ├── main.py
-    ├── harness.py            # Planning → Execution → Observation → Reflection 闭环 + 计划校验
-    ├── state.py              # PlanStep + AgentState（plan / reflection_history）
-    ├── config.py
-    ├── requirements.txt      # 多了 jsonschema
-    ├── .env.example
-    ├── llm/openai_agent.py   # 统一 client，Planner / Reflector 共用
-    ├── planning/planner.py   # create_plan(task, tool_schemas, feedback)
-    ├── execution/executor.py # get_ready_steps() / execute_step()
-    ├── reflection/reflector.py  # continue / retry / replan / finish
-    ├── tools/
-    └── ...
-└── ai-agent-harness-v4/      # 第四节示例代码（Memory + RAG 长期记忆）
-    ├── main.py               # 4 选项菜单：执行任务 / 加知识文档 / 查记忆 / 退出
-    ├── harness.py            # 闭环首尾加「检索记忆」与「写回记忆」
-    ├── config.py             # 新增 Embedding 模型 / 维度 / DB 路径 / TopK
-    ├── requirements.txt      # 新增 numpy、faiss-cpu
-    ├── memory/
-    │   ├── embedding.py      # EmbeddingService：embed() / embed_batch()
-    │   ├── store.py          # SQLite 存原文+向量，FAISS IndexIDMap2 检索
-    │   ├── manager.py        # remember / recall / forget / build_context
-    │   └── writer.py         # LLM 自动提取长期记忆 + 四道硬过滤
-    ├── rag/
-    │   ├── chunker.py        # TextChunker：按字符切块 + overlap
-    │   └── retriever.py      # add_document / retrieve / build_context
-    ├── data/                 # 运行时生成：memory.db、vector.index（已 gitignore）
-    └── ...
-├── ai-agent-harness-v5/      # 第五节示例代码（MCP 工具生态）
-│   ├── main.py               # 5 选项菜单（多了「查看可用工具」）；启动时连 MCP
-│   ├── harness.py            # 与 v4 逐字节相同 —— MCP 接入不动 Harness
-│   ├── requirements.txt      # 新增 mcp[cli]
-│   ├── mcp_servers/
-│   │   └── utility_server.py # 自己的 MCP Server：add_numbers / get_current_time / search_knowledge
-│   └── mcp_integration/
-│       ├── client.py         # 独立验证：list_tools() + call_tool()
-│       ├── registry.py       # ToolDefinition + ToolRegistry（异步 executor）
-│       ├── adapter.py        # MCP Tool → ToolDefinition（v2 字段名修正）
-│       ├── session.py        # MCPSession：把 async Client 搬进后台线程
-│       ├── bridge.py         # MCP Schema → OpenAI strict Schema + 注册进 tools.ToolRegistry
-│       └── config.py         # 连接配置 + 工具白名单
-└── ai-agent-harness-v6/      # 第六节示例代码（Multi-Agent 多智能体协作）
-    ├── main.py               # asyncio 入口：4 选项菜单
-    ├── llm/openai_agent.py   # 新增 async generate()（asyncio.to_thread 包同步 client）
-    ├── requirements.txt      # 新增 pydantic
-    ├── agents/
-    │   ├── base.py           # AgentTask / AgentResult（pydantic）+ BaseAgent(ABC)
-    │   ├── supervisor.py     # SupervisorAgent：固定工作流
-    │   ├── research_agent.py # 检索（RAG 或演示数据）
-    │   ├── analysis_agent.py # 分析（LLM 或演示文本）
-    │   ├── data_agent.py     # 统计
-    │   └── writing_agent.py  # 汇总成报告
-    └── orchestration/
-        ├── registry.py       # AgentRegistry
-        ├── dispatcher.py     # 单个派发 + asyncio.gather 并行
-        ├── communication.py  # AgentMessage + MessageBus（内存队列）
-        ├── shared_state.py   # SharedState（asyncio.Lock 保护）
-        ├── aggregator.py     # ResultAggregator：collect / failures / all_succeeded
-        └── workflow.py       # 拓扑分层 + 逐层并行 + 循环依赖检测
+├── index.html                        # 统一单页交互学习站入口（GitHub Pages 入口）
+├── README.md                         # 项目总览与快速开始
+├── .gitignore                        # 统一忽略规则（.env / __pycache__ / data/ 等）
+├── web/                              # 交互学习站前端资源
+│   ├── css/app.css                   # 统一主题与交互组件样式
+│   ├── js/app.js                     # 单页路由、交互式 v1→v6 演进地图、承上启下与进度同步
+│   └── chapters/                     # 六节作用域隔离的交互内容与演示脚本
+│       └── part1.js ~ part6.js
+└── examples/                         # 六节配套原生 Python 示例代码（按阶段统一编号）
+    ├── 01-harness-basics/            # 第一节：Harness 基础框架（无需 API Key）
+    ├── 02-llm-integration/           # 第二节：接入真实 LLM（Responses API + Function Calling）
+    ├── 03-planning-reflection/       # 第三节：Planning + Reflection 规划与反思闭环
+    ├── 04-memory-rag/                # 第四节：Memory + RAG 长期记忆系统（SQLite + FAISS）
+    ├── 05-mcp-tools/                 # 第五节：MCP 工具生态（Server + Session + Bridge）
+    └── 06-multi-agent/               # 第六节：Multi-Agent 多智能体协作（并行 + DAG 工作流）
 ```
 
 ## 本地运行
@@ -111,16 +42,16 @@
 第一节（无需 API Key）：
 
 ```bash
-cd ai-agent-harness
+cd examples/01-harness-basics
 python main.py
 ```
 
 第二、三、四、五节（需要 OpenAI API Key）：
 
 ```bash
-cd ai-agent-harness-v2      # 或 ai-agent-harness-v3 / -v4 / -v5
+cd examples/02-llm-integration   # 或 03-planning-reflection / 04-memory-rag / 05-mcp-tools
 pip install -r requirements.txt
-cp .env.example .env      # 填入真实 OPENAI_API_KEY（第四节起还要填 OPENAI_MODEL）
+cp .env.example .env             # 填入真实 OPENAI_API_KEY（第四节起还要填 OPENAI_MODEL）
 python main.py
 ```
 
@@ -130,9 +61,11 @@ python main.py
 
 ```bash
 # 终端 1
+cd examples/05-mcp-tools
 mcp run mcp_servers/utility_server.py --transport streamable-http
 
 # 终端 2
+cd examples/05-mcp-tools
 python main.py
 ```
 
@@ -141,9 +74,9 @@ python main.py
 第六节**不配 API Key 也能跑**（各 Agent 退回内置演示数据）：
 
 ```bash
-cd ai-agent-harness-v6
+cd examples/06-multi-agent
 pip install -r requirements.txt
-cp .env.example .env      # 可选
+cp .env.example .env             # 可选
 python main.py
 ```
 

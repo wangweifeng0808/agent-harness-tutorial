@@ -1,9 +1,17 @@
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
 __pycache__/
 *.py[cod]
-.DS_Store
+*.egg-info/
 .venv/
+venv/
 
-# 密钥：只提交 .env.example
+# Secrets & Runtime Data
 .env
-.env.*
-!.env.example
+examples/*/data/
+*.db
+*.index
