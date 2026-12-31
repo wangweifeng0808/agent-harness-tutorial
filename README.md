@@ -1,28 +1,33 @@
-# AI Agent 系列 · 交互学习版
+# AI Agent 系列 · 统一交互学习站
 
-用原生 Python 从零实现 Agent 的六节交互式教程（HTML 单文件，离线可开，无外部依赖），配套原文示例代码。
+用原生 Python 从零实现 Agent 的六节交互式教程（单页交互学习站，离线可直开，无外部 CDN 依赖），配套原文示例代码。
 
-| 节 | 教程页 | 示例代码 | 原文 |
-|---|---|---|---|
-| 一 · Harness 基础实现 | <https://wangweifeng0808.github.io/agent-harness-tutorial/> | `ai-agent-harness/` | [青云杰 / BioPaper Lab，2026-12-07](https://mp.weixin.qq.com/s/R_BapRaXR3DivpmSxbbPSg) |
-| 二 · 接入真实 LLM | <https://wangweifeng0808.github.io/agent-harness-tutorial/part2.html> | `ai-agent-harness-v2/` | [青云杰 / BioPaper Lab，2026-12-09](https://mp.weixin.qq.com/s/dS3VdBquS4cXBhymBxFnew) |
-| 三 · Planning + Reflection | <https://wangweifeng0808.github.io/agent-harness-tutorial/part3.html> | `ai-agent-harness-v3/` | [青云杰 / BioPaper Lab，2026-12-21](https://mp.weixin.qq.com/s/ZgZTL2YyvR750auIzzoxCA) |
-| 四 · Memory + RAG | <https://wangweifeng0808.github.io/agent-harness-tutorial/part4.html> | `ai-agent-harness-v4/` | [青云杰 / BioPaper Lab，2026-12-23](https://mp.weixin.qq.com/s/fcjJ55QKHOdfWa5d698KUw) |
-| 五 · MCP 工具生态 | <https://wangweifeng0808.github.io/agent-harness-tutorial/part5.html> | `ai-agent-harness-v5/` | [青云杰 / BioPaper Lab，2026-12-28](https://mp.weixin.qq.com/s/iz2ZiMU4dbLki4EQReDhhw) |
-| 六 · Multi-Agent | <https://wangweifeng0808.github.io/agent-harness-tutorial/part6.html> | `ai-agent-harness-v6/` | [青云杰 / BioPaper Lab，2026-12-29](https://mp.weixin.qq.com/s/whh_pTFgL_mr_XkEQzAnFg) |
+- **统一入口**：<https://wangweifeng0808.github.io/agent-harness-tutorial/>（内含 **v1 → v6 交互式架构演进地图**、六节零跳转切换、章首「新增 / 升级 / 沿用」演进对照卡、章末承上启下预告、跨章阅读与自测进度本地持久化、浅色/深色主题切换）
+- 旧链接 `part2.html` ~ `part6.html` 已保留为自动跳转页，无缝定位到对应章节。
 
-本仓库是学习用的交互改写版：代码与结构依据原文（缩进与个别空格已修正），交互演示、批注与自测题为补充内容，版权归原作者所有。
+| 节 | 章节直达 | 示例代码 |
+|---|---|---|
+| 总览 · v1→v6 架构演进图 | <https://wangweifeng0808.github.io/agent-harness-tutorial/#overview> | — |
+| 一 · Harness 基础实现 | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part1> | `ai-agent-harness/` |
+| 二 · 接入真实 LLM | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part2> | `ai-agent-harness-v2/` |
+| 三 · Planning + Reflection | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part3> | `ai-agent-harness-v3/` |
+| 四 · Memory + RAG | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part4> | `ai-agent-harness-v4/` |
+| 五 · MCP 工具生态 | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part5> | `ai-agent-harness-v5/` |
+| 六 · Multi-Agent | <https://wangweifeng0808.github.io/agent-harness-tutorial/#part6> | `ai-agent-harness-v6/` |
+
+> **参考声明**：本项目内容整理自参考文章来源 <https://mp.weixin.qq.com/s/R_BapRaXR3DivpmSxbbPSg>（交互演示、批注、架构演进图与自测题为学习补充内容），本项目仅供学习交流使用，原文版权归原作者所有。
 
 ## 目录
 
 ```
 .
-├── index.html                # 第一节教程页（Pages 入口）
-├── part2.html                # 第二节教程页
-├── part3.html                # 第三节教程页
-├── part4.html                # 第四节教程页
-├── part5.html                # 第五节教程页
-├── part6.html                # 第六节教程页
+├── index.html                # 统一单页交互学习站入口（总览演进图 + 六节无缝切换）
+├── assets/
+│   ├── app.css               # 统一主题与交互组件样式
+│   └── app.js                # 单页路由、交互式 v1→v6 演进地图、承上启下与学习进度同步
+├── chapters/
+│   └── part1.js ~ part6.js   # 六节作用域隔离的交互内容与演示脚本
+├── part2.html ~ part6.html   # 旧链接兼容跳转页（自动跳至 index.html#part2~6）
 ├── README.md
 ├── ai-agent-harness/         # 第一节示例代码
 │   ├── main.py               # 程序入口，接收用户任务
